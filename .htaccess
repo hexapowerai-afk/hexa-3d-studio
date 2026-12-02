@@ -1,0 +1,12 @@
+Options -Indexes
+AddType model/gltf-binary .glb
+AddType application/javascript .js .mjs
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(glb|jpg|png|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+RedirectMatch 404 ^/(supabase|tools|docs)(/|$)
+RedirectMatch 404 /\.git
