@@ -76,7 +76,8 @@ async function home() {
   if (!v?.model_path) return;
   const { Viewer } = await import('./viewer.js');
   const el = document.getElementById('hero3d'); if (!el) return;
-  const viewer = new Viewer(el);
+  let viewer;
+  try { viewer = new Viewer(el); } catch (e) { console.warn(e); return; }
   viewer.controls.enableZoom = false;
   viewer.load(publicUrl(v.model_path), { partMap: v.part_map, materialMap: v.material_map, meta: v.model_meta })
     .then(() => { viewer.setPaint({ hex: '#b3121f' }); viewer.cinematic(true); })

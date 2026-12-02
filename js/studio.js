@@ -55,8 +55,8 @@ export async function studio(app, vehicleId, shortId) {
   const left = app.querySelector('#left'), right = app.querySelector('#right'), ld = app.querySelector('#ld');
   if (!v.model_path) { ld.innerHTML = `<p>${t('model_missing')}</p>`; }
 
-  const { Viewer } = await import('./viewer.js');
-  const viewer = new Viewer(app.querySelector('#s3d'), {
+  const { createViewer } = await import('./viewer.js');
+  const viewer = createViewer(app.querySelector('#s3d'), {
     onPick: (hit) => {
       if (tab !== 'ppf' || cfg.ppf.full || !hit?.part || PART[hit.part]?.group !== 'body') return;
       togglePart(hit.part);

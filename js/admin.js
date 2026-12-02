@@ -204,18 +204,18 @@ async function vehicleEdit(el, id) {
       <h3 style="margin-top:12px">${L('مواد الطلاء (للموديلات غير المقسمة)', 'Paint materials (for unsplit models)')}</h3><div id="mats" class="chips"></div>
       <div class="row" style="margin-top:14px"><button class="btn" id="savemap">${L('حفظ التعيين', 'Save mapping')}</button><button class="ghost" id="snap">${L('حفظ صورة معاينة', 'Save preview image')}</button>
       <button class="btn" id="appr" style="background:var(--ok);border-color:var(--ok)">${t('approve')}</button><button class="ghost" id="rej">${t('reject')}</button></div></div></div>`;
-    const { Viewer } = await import('./viewer.js');
+    const { createViewer } = await import('./viewer.js');
     viewer?.dispose();
     const map = { ...(v.part_map || {}) }; const paintMats = new Set(v.material_map?.paint || []);
     let info;
-    viewer = new Viewer(box.querySelector('#m3d'), { onPick: (hit) => { const r = box.querySelector(`[data-mesh="${CSS.escape(hit.name)}"]`); if (r) { r.scrollIntoView({ block: 'center' }); r.style.outline = '2px solid var(--red)'; setTimeout(() => (r.style.outline = ''), 1500); } } });
+    viewer = createViewer(box.querySelector('#m3d'), { onPick: (hit) => { const r = box.querySelector(`[data-mesh="${CSS.escape(hit.name)}"]`); if (r) { r.scrollIntoView({ block: 'center' }); r.style.outline = '2px solid var(--red)'; setTimeout(() => (r.style.outline = ''), 1500); } } });
     try { info = await viewer.load(publicUrl(v.model_path), { partMap: map, materialMap: v.material_map, meta: v.model_meta }); }
     catch (e) { box.innerHTML = `<p style="color:#ff8a98">${esc(e.message)}</p>`; return; }
     const names = [...new Set(info.meshes.map((m) => m.name))];
     const mats = [...new Set(info.meshes.map((m) => m.material).filter(Boolean))];
     const report = () => {
       const mapped = names.filter((n) => map[n]).length, body = Object.values(map).filter((p) => PART[p]?.group === 'body').length, glass = Object.values(map).filter((p) => PART[p]?.group === 'glass').length;
-      let tex = 0; viewer.root.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { if (m.map) tex++; }); });
+      let tex = 0; viewer.root?.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { if (m.map) tex++; }); });
       const warn = [];
       if (info.tris > 1500000) warn.push(L('عدد المضلعات كبير للجوال — يُنصح بـ LOD أو تبسيط', 'Very high triangle count for mobile — add LOD / decimate'));
       if (names.length < 3) warn.push(L('الموديل قطعة واحدة تقريباً: الطلاء وPPF لكل قطعة غير متاحين إلا بتحديد مواد الطلاء', 'Model is (almost) a single mesh: per-part PPF unavailable; mark paint materials instead'));

@@ -304,3 +304,26 @@ function cloneWithEmissive(m) {
   if (!('emissive' in c)) return c;
   c.userData.baseE = c.emissive.clone(); c.userData.baseEI = c.emissiveIntensity; return c;
 }
+
+/** Same interface without rendering: used when the device has no WebGL, so the configurator and quote still work. */
+export class NullViewer {
+  constructor(el, err) {
+    this.el = el; this.error = err; this.parts = new Map(); this.meshes = []; this.controls = { autoRotate: false, enableZoom: false };
+    el.innerHTML = `<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#9d9a95">
+      <div><b style="color:#f4f2ef">3D</b><p>${document.documentElement.lang === 'ar' ? 'جهازك أو متصفحك لا يدعم العرض ثلاثي الأبعاد (WebGL). تقدر تكمل التخصيص وطلب عرض السعر.' : 'This device or browser has no WebGL 3D support. You can still customise and request a quote.'}</p></div></div>`;
+  }
+  async load(_url, { partMap = {} } = {}) {
+    for (const [name, part] of Object.entries(partMap)) { if (!this.parts.has(part)) this.parts.set(part, []); this.parts.get(part).push({ name, part }); }
+    return { meshes: Object.entries(partMap).map(([name, part]) => ({ name, material: '', part })), size: { x: 0, y: 0, z: 0 }, tris: 0 };
+  }
+  hasParts() { return [...this.parts.keys()].some((k) => PART[k]?.group === 'body'); }
+  hasInterior() { return false; }
+  windowsPresent() { return [...this.parts.keys()].filter((k) => PART[k]?.group === 'glass'); }
+  bodyParts() { return [...this.parts.keys()].filter((k) => PART[k]?.group === 'body'); }
+  setPaint() {} setPPF() {} setTint() {} setPickMode() {} select() {} refreshHighlight() {} applyAll() {}
+  view() {} setAutoRotate() {} cinematic() {} fullscreen() {} setHDRI() {}
+  snapshot() { return ''; } dispose() {}
+}
+export function createViewer(el, opts) {
+  try { return new Viewer(el, opts); } catch (e) { console.warn('WebGL unavailable', e); return new NullViewer(el, e); }
+}
