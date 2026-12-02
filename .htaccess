@@ -1,4 +1,6 @@
 Options -Indexes
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .js .css .json .html
 AddType model/gltf-binary .glb
 AddType application/javascript .js .mjs
 <IfModule mod_headers.c>

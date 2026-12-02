@@ -99,7 +99,8 @@ Sign in, then an existing admin sets your role in Admin → Users (the first adm
 | `cs-api` bad key → 401; GET `/quotations` with key → 200; unknown route → 404 | ✓ |
 | FBX conversions rendered and inspected (4 vehicles) | ✓ |
 | Frontend JS syntax check | ✓ |
-| Frontend in a real browser (desktop + mobile) | pending first deploy |
+| Live site studio.hexa-power.net: vehicle list, studio panels, PPF part list, unpriced estimate, quotation #2 created (cloud browser, desktop 1040px and mobile 500px) | ✓ |
+| 3D rendering on a real GPU | pending — the test browser has no WebGL; it showed the no-WebGL fallback correctly |
 | Image-to-3D against live Meshy/Tripo | awaiting API keys |
 | ERP webhooks against a live HEXERA endpoint | awaiting ERP URL |
 
@@ -107,7 +108,7 @@ Test data was removed afterwards.
 
 ## Remaining work
 
-- Browser test on desktop / Android / iPhone after deploy; fix what it finds.
+- Check 3D rendering and model load times on a real phone and PC (the test browser has no GPU).
 - Provider API keys; first real AI conversion.
 - Prices, branches, WhatsApp number, discount codes (admin).
 - Porsche 911 Carrera 4S (.blend) needs export to GLB.
