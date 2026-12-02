@@ -8,7 +8,7 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { PART } from './parts.js?v=202612022059';
+import { PART } from './parts.js?v=202612022155';
 
 const MOBILE = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 const FORWARD = { '+z': 0, '-z': Math.PI, '+x': -Math.PI / 2, '-x': Math.PI / 2 };
@@ -138,11 +138,14 @@ export class Viewer {
     this.root.add(holder); holder.updateMatrixWorld(true);
     this.box = new THREE.Box3().setFromObject(holder); this.size = this.box.getSize(new THREE.Vector3());
     const paintMats = new Set(materialMap.paint || []);
+    // three.js strips characters like ':' '.' '/' from node names, so match on the same cleaned form
+    const clean = (n) => String(n).replace(/\s/g, '_').replace(/[\[\]\.:\/]/g, '');
+    const cleanMap = Object.fromEntries(Object.entries(partMap).map(([k, v]) => [clean(k), v]));
     holder.traverse((o) => {
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
       const name = meshName(o), matName = [].concat(o.material)[0]?.name || '';
-      let part = partMap[name] || null;
+      let part = partMap[name] || cleanMap[clean(name)] || null;
       if (!part && paintMats.has(matName)) part = 'body_other';
       const rec = { mesh: o, name, matName, part, original: o.material };
       this.meshes.push(rec);

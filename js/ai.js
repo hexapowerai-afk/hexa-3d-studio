@@ -1,9 +1,9 @@
 // AI IMAGE TO 3D CAR — upload photos, validate, submit to the configured provider, track status.
-import { t, esc, getLang } from './i18n.js?v=202612022059';
-import { sb, state, fn, isAdmin } from './api.js?v=202612022059';
-import { ui, requireLogin } from './app.js?v=202612022059';
-import { VIEWS } from './parts.js?v=202612022059';
-import { MAX_IMAGE_MB, UPLOAD_BUCKET } from './config.js?v=202612022059';
+import { t, esc, getLang } from './i18n.js?v=202612022155';
+import { sb, state, fn, isAdmin } from './api.js?v=202612022155';
+import { ui, requireLogin } from './app.js?v=202612022155';
+import { VIEWS } from './parts.js?v=202612022155';
+import { MAX_IMAGE_MB, UPLOAD_BUCKET } from './config.js?v=202612022155';
 
 const VIEW_LABEL = { front: ['أمامي', 'Front'], rear: ['خلفي', 'Rear'], left: ['جانب يسار', 'Left side'], right: ['جانب يمين', 'Right side'],
   front34: ['أمامي 3/4', 'Front 3/4'], rear34: ['خلفي 3/4', 'Rear 3/4'], interior: ['داخلي', 'Interior'], other: ['أخرى', 'Other'] };
