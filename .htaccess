@@ -4,6 +4,9 @@ AddType application/javascript .js .mjs
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(js|css|html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
   <FilesMatch "\.(glb|jpg|png|webp)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
