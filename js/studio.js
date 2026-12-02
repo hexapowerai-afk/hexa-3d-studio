@@ -1,8 +1,8 @@
-import { t, nm, esc, getLang, money } from './i18n.js';
-import { sb, state, fn, publicUrl, waLink, withPartMap } from './api.js';
-import { ui, vehicleCards } from './app.js';
-import { PART, WINDOWS, TINT_LEVELS } from './parts.js';
-import { DEMO_MODEL } from './config.js';
+import { t, nm, esc, getLang, money } from './i18n.js?v=202612022058';
+import { sb, state, fn, publicUrl, waLink, withPartMap } from './api.js?v=202612022058';
+import { ui, vehicleCards } from './app.js?v=202612022058';
+import { PART, WINDOWS, TINT_LEVELS } from './parts.js?v=202612022058';
+import { DEMO_MODEL } from './config.js?v=202612022058';
 
 export async function studio(app, vehicleId, shortId) {
   let design = null;
@@ -55,7 +55,7 @@ export async function studio(app, vehicleId, shortId) {
   const left = app.querySelector('#left'), right = app.querySelector('#right'), ld = app.querySelector('#ld');
   if (!v.model_path) { ld.innerHTML = `<p>${t('model_missing')}</p>`; }
 
-  const { createViewer } = await import('./viewer.js');
+  const { createViewer } = await import('./viewer.js?v=202612022058');
   const viewer = createViewer(app.querySelector('#s3d'), {
     onPick: (hit) => {
       if (tab !== 'ppf' || cfg.ppf.full || !hit?.part || PART[hit.part]?.group !== 'body') return;

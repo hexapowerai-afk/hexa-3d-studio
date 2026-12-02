@@ -1,5 +1,5 @@
-import { t, nm, esc, getLang, setLang, money } from './i18n.js';
-import { sb, state, loadSession, loadPublic, isAdmin, isStaff, publicUrl, waLink, whatsappNumber, withPartMap } from './api.js';
+import { t, nm, esc, getLang, setLang, money } from './i18n.js?v=202612022058';
+import { sb, state, loadSession, loadPublic, isAdmin, isStaff, publicUrl, waLink, whatsappNumber, withPartMap } from './api.js?v=202612022058';
 
 const app = document.getElementById('app');
 let cleanup = null;
@@ -14,11 +14,11 @@ export const ui = {
 };
 
 const ROUTES = [
-  [/^\/?$/, home], [/^\/studio(?:\/([\w-]+))?$/, (id) => import('./studio.js').then((m) => m.studio(app, id))],
-  [/^\/d\/([\w-]+)$/, (sid) => import('./studio.js').then((m) => m.studio(app, null, sid))],
+  [/^\/?$/, home], [/^\/studio(?:\/([\w-]+))?$/, (id) => import('./studio.js?v=202612022058').then((m) => m.studio(app, id))],
+  [/^\/d\/([\w-]+)$/, (sid) => import('./studio.js?v=202612022058').then((m) => m.studio(app, null, sid))],
   [/^\/services$/, services], [/^\/offers$/, offers], [/^\/designs$/, designs], [/^\/branches$/, branches], [/^\/contact$/, contact],
-  [/^\/ai$/, () => import('./ai.js').then((m) => m.aiPage(app))],
-  [/^\/admin(?:\/(\w+))?(?:\/([\w-]+))?$/, (sec, id) => import('./admin.js').then((m) => m.adminPage(app, sec || 'vehicles', id))],
+  [/^\/ai$/, () => import('./ai.js?v=202612022058').then((m) => m.aiPage(app))],
+  [/^\/admin(?:\/(\w+))?(?:\/([\w-]+))?$/, (sec, id) => import('./admin.js?v=202612022058').then((m) => m.adminPage(app, sec || 'vehicles', id))],
 ];
 
 function nav() {
@@ -74,7 +74,7 @@ async function home() {
     <div class="wrap"><h2>${t('pick_vehicle')}</h2>${vehicleCards(list)}</div>${footer()}`;
   const v = await withPartMap(list.find((x) => x.model_path && x.brand !== 'HEXA') || list[0]);
   if (!v?.model_path) return;
-  const { Viewer } = await import('./viewer.js');
+  const { Viewer } = await import('./viewer.js?v=202612022058');
   const el = document.getElementById('hero3d'); if (!el) return;
   let viewer;
   try { viewer = new Viewer(el); } catch (e) { console.warn(e); return; }
