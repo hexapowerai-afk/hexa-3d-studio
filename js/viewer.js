@@ -8,7 +8,7 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { PART } from './parts.js?v=202612022058';
+import { PART } from './parts.js?v=202612022059';
 
 const MOBILE = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 const FORWARD = { '+z': 0, '-z': Math.PI, '+x': -Math.PI / 2, '-x': Math.PI / 2 };

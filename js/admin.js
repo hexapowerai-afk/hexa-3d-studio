@@ -1,11 +1,11 @@
 // Admin dashboard: vehicles & models, part assignment, AI conversions, materials, services, pricing,
 // customers & quotations, branches, integration (ERP, API keys, webhooks).
-import { t, nm, esc, getLang, money } from './i18n.js?v=202612022058';
-import { sb, state, fn, publicUrl, isAdmin, isStaff, q, withPartMap } from './api.js?v=202612022058';
-import { ui } from './app.js?v=202612022058';
-import { PARTS, PART, guessPart, VIEWS } from './parts.js?v=202612022058';
-import { MAX_MODEL_MB, PUBLIC_BUCKET } from './config.js?v=202612022058';
-import { checkImage, guessView, uploadImages, dropzone, viewLabel, statusTag } from './ai.js?v=202612022058';
+import { t, nm, esc, getLang, money } from './i18n.js?v=202612022059';
+import { sb, state, fn, publicUrl, isAdmin, isStaff, q, withPartMap } from './api.js?v=202612022059';
+import { ui } from './app.js?v=202612022059';
+import { PARTS, PART, guessPart, VIEWS } from './parts.js?v=202612022059';
+import { MAX_MODEL_MB, PUBLIC_BUCKET } from './config.js?v=202612022059';
+import { checkImage, guessView, uploadImages, dropzone, viewLabel, statusTag } from './ai.js?v=202612022059';
 
 const AR = () => getLang() === 'ar';
 const L = (ar, en) => (AR() ? ar : en);
@@ -204,7 +204,7 @@ async function vehicleEdit(el, id) {
       <h3 style="margin-top:12px">${L('مواد الطلاء (للموديلات غير المقسمة)', 'Paint materials (for unsplit models)')}</h3><div id="mats" class="chips"></div>
       <div class="row" style="margin-top:14px"><button class="btn" id="savemap">${L('حفظ التعيين', 'Save mapping')}</button><button class="ghost" id="snap">${L('حفظ صورة معاينة', 'Save preview image')}</button>
       <button class="btn" id="appr" style="background:var(--ok);border-color:var(--ok)">${t('approve')}</button><button class="ghost" id="rej">${t('reject')}</button></div></div></div>`;
-    const { createViewer } = await import('./viewer.js?v=202612022058');
+    const { createViewer } = await import('./viewer.js?v=202612022059');
     viewer?.dispose();
     const map = { ...(v.part_map || {}) }; const paintMats = new Set(v.material_map?.paint || []);
     let info;
